@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->string('phone', 20)->nullable();
-            $table->number('age')->nullable();
+            $table->string('age')->nullable();
             $table->timestamps();
         });
     }
