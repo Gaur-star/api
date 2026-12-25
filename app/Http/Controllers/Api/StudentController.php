@@ -21,7 +21,20 @@ class StudentController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique',
+            'phone' => 'required|nullable'
+        ]);
+        $student = student::create($request->only([
+            'name',
+            'email',
+            'phone',
+        ]));
+        return response()->json([
+            'message' => 'Saved successfull',
+            'data' => $student
+        ], 201);
     }
 
     /**
