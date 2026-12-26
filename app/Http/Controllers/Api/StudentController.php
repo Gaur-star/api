@@ -23,7 +23,7 @@ class StudentController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'email' => 'required|email|unique',
+            'email' => 'required|email|unique:students,email,',
             'phone' => 'required|nullable'
         ]);
         $student = student::create($request->only([
@@ -65,16 +65,13 @@ class StudentController extends Controller
             ], 404);
         }
 
-        $student->validate([
-            'name' => 'required',
-            'email' => 'required|email|unique',
-            'phone' => 'required|nullable'
+        $request->validate([
+            'name' => 'sometimes|required',
+            'email' => 'sometimes|required|email|unique:students,email,' . $id,
+            'phone' => 'sometimes|required|nullable'
         ]);
-        $student = student::update($request->only([
-            'name',
-            'email',
-            'phone',
-        ]));
+        $student->update($request->all());
+
         return response()->json([
             'message' => 'Updated successfull',
             'data' => $student
