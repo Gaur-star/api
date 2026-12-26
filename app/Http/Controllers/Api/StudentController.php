@@ -42,7 +42,15 @@ class StudentController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $student = Student::find($id);
+        if(! $student){
+            return response()->json([
+                'message' => 'no data found'
+            ], 404);
+        }
+        return response()->json([
+            $student
+        ]);
     }
 
     /**
@@ -50,7 +58,27 @@ class StudentController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $student = Student::find($id);
+        if(! $student){
+            return response()->json([
+                'message' => 'no data found'
+            ], 404);
+        }
+
+        $student->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique',
+            'phone' => 'required|nullable'
+        ]);
+        $student = student::update($request->only([
+            'name',
+            'email',
+            'phone',
+        ]));
+        return response()->json([
+            'message' => 'Updated successfull',
+            'data' => $student
+        ], 201);
     }
 
     /**
@@ -58,6 +86,17 @@ class StudentController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $student = Student::find($id);
+        if(! $student){
+            return response()->json([
+                'message' => 'no data found'
+            ], 404);
+        }
+        $student->delete();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Student deleted successfully'
+        ], 200);
     }
 }
